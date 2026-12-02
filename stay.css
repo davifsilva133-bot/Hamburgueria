@@ -1,0 +1,149 @@
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: calc(100% - 48px);
+    max-width: 900px;
+    box-sizing: border-box;
+    margin: 16px auto;
+    padding: 30px 32px;
+    color: white;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+nav {
+    display: flex;
+    gap: 16px;
+}
+
+a {
+    color: rgb(255, 255, 255);
+}
+
+body {
+    background-image: url("fundo.png");
+}
+
+h1, p, h2, li {
+    display: flex;
+    justify-content: center;
+}
+
+p, li {
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.conteudo-cardapio, .conteudo-contato, .conteudo-inicio {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 24px;
+    color: white;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.galeria {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    padding: 32px 24px;
+}
+
+.imagem-arrastavel {
+    width: 220px;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 18px;
+    cursor: grab;
+    touch-action: none;
+    transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.imagem-arrastavel:hover {
+    transform: scale(1.1);
+}
+
+.imagem-arrastavel.arrastando {
+    cursor: grabbing;
+    transition: none;
+    z-index: 2;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+.imagem-arrastavel img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dica-roleta {
+    margin: 0 0 12px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.roleta-cardapio {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    padding: 28px max(24px, calc((100% - 390px) / 2));
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.roleta-cardapio::-webkit-scrollbar { display: none; }
+
+.cartao-lanche {
+    position: relative;
+    flex: 0 0 clamp(240px, 72vw, 360px);
+    aspect-ratio: 1 / 1.05;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,.45);
+    border-radius: 24px;
+    color: white;
+    text-decoration: none;
+    scroll-snap-align: center;
+    opacity: .68;
+    transform: scale(.88) rotate(-2deg);
+    transition: transform .35s ease, opacity .35s ease, box-shadow .35s ease;
+    box-shadow: 0 12px 28px rgba(0,0,0,.24);
+}
+
+.cartao-lanche:nth-child(even) { transform: scale(.88) rotate(2deg); }
+.cartao-lanche.ativo { opacity: 1; transform: scale(1) rotate(0); box-shadow: 0 18px 42px rgba(0,0,0,.38); }
+.cartao-lanche img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.cartao-lanche::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.82)); }
+.nome-lanche { position: absolute; z-index: 1; right: 16px; bottom: 18px; left: 16px; color: white; font-size: 21px; font-weight: 700; text-align: center; }
+
+.pagina-detalhes { min-height: 100vh; padding: 28px 18px; }
+.detalhe-lanche { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(240px, 1fr); gap: 28px; align-items: center; max-width: 900px; margin: 32px auto; padding: 24px; color: white; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.4); border-radius: 24px; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 12px 36px rgba(0,0,0,.25); }
+.foto-detalhe { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 18px; }
+.texto-detalhe h1 { margin: 8px 0; text-align: center; }
+.etiqueta-detalhe { font-size: 13px; letter-spacing: 2px; text-align: center; }
+.descricao-detalhe, .info-detalhe { line-height: 1.6; text-align: center; }
+.preco-detalhe { margin: 18px 0; font-size: 30px; font-weight: 700; text-align: center; }
+.botao-voltar { display: block; width: fit-content; margin: 20px auto 0; padding: 12px 20px; color: #19110c; background: #ffd23f; border-radius: 999px; font-weight: 700; text-decoration: none; }
+
+@media (max-width: 620px) {
+    .detalhe-lanche { grid-template-columns: 1fr; padding: 18px; }
+    .foto-detalhe { max-height: 330px; }
+}.tel{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color:white;
+}
